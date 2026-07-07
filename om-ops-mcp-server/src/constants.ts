@@ -33,3 +33,48 @@ export const OPEN_TASK_STATUSES = ["todo", "in_progress", "blocked"] as const;
 
 /** Invoice statuses considered "unpaid" (money outstanding). */
 export const UNPAID_INVOICE_STATUSES = ["sent", "overdue"] as const;
+
+// --- Meta (Facebook/Instagram) Marketing API ---
+
+/** Graph API version used for Meta calls (override with META_API_VERSION). */
+export const META_API_VERSION = process.env.META_API_VERSION ?? "v21.0";
+
+/** Graph API base URL. */
+export const META_GRAPH_BASE = "https://graph.facebook.com";
+
+/**
+ * Full set of Marketing/Business permissions ("maximum permissions") an OM Ops
+ * Meta token should be granted to unlock every tool here. Read-only tools need
+ * only the *_read / read_insights scopes; write tools need ads_management and
+ * the corresponding manage scopes.
+ */
+export const META_SCOPES = [
+  "ads_read",
+  "ads_management",
+  "business_management",
+  "read_insights",
+  "leads_retrieval",
+  "pages_show_list",
+  "pages_read_engagement",
+  "pages_manage_ads",
+  "pages_manage_metadata",
+  "instagram_basic",
+  "instagram_manage_insights",
+  "catalog_management",
+] as const;
+
+/** Meta action_types that count as a "lead" when parsing insights. */
+export const META_LEAD_ACTION_TYPES = [
+  "lead",
+  "onsite_conversion.lead_grouped",
+  "offsite_conversion.fb_pixel_lead",
+  "leadgen_grouped",
+] as const;
+
+/** Meta action_types that count as a "purchase/conversion" when parsing insights. */
+export const META_CONVERSION_ACTION_TYPES = [
+  "purchase",
+  "offsite_conversion.fb_pixel_purchase",
+  "onsite_conversion.purchase",
+  "omni_purchase",
+] as const;

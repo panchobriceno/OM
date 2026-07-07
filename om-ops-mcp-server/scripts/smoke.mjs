@@ -54,7 +54,7 @@ try {
 
   const list = await send("tools/list", {});
   const names = list.result.tools.map((t) => t.name).sort();
-  assert(names.length >= 18, `tools/list returned ${names.length} tools`);
+  assert(names.length >= 26, `tools/list returned ${names.length} tools`);
   const expected = [
     "om_list_clients", "om_get_client", "om_create_client", "om_update_client",
     "om_list_projects", "om_create_project", "om_update_project",
@@ -63,6 +63,9 @@ try {
     "om_record_campaign_metrics", "om_get_campaign_report",
     "om_list_invoices", "om_create_invoice", "om_update_invoice",
     "om_get_agency_overview",
+    "om_meta_check_connection", "om_meta_list_ad_accounts", "om_meta_list_campaigns",
+    "om_meta_get_insights", "om_meta_update_campaign", "om_meta_create_campaign",
+    "om_meta_sync_campaign",
   ];
   for (const e of expected) assert(names.includes(e), `has tool ${e}`);
 
@@ -96,6 +99,18 @@ try {
   // Error path: nonexistent id returns isError.
   const err = await call("om_get_client", { client_id: 999999 });
   assert(err.result.isError === true, "get_client on bad id returns isError");
+
+  // Meta without a token: check_connection reports not-configured (not a crash),
+  // and a Meta data tool returns an actionable isError.
+  const metaConn = await call("om_meta_check_connection", { response_format: "json" });
+  assert(metaConn.result.structuredContent.configured === false, "meta check_connection: not configured");
+  assert(
+    Array.isArray(metaConn.result.structuredContent.required_scopes) &&
+      metaConn.result.structuredContent.required_scopes.includes("ads_management"),
+    "meta check_connection lists required scopes"
+  );
+  const metaList = await call("om_meta_list_ad_accounts", {});
+  assert(metaList.result.isError === true, "meta list_ad_accounts without token returns isError");
 
   // Clean up the smoke-created client so demo.db stays stable.
   await call("om_update_client", { client_id: newId, status: "churned", name: "Smoke Test Co (cleanup)" });

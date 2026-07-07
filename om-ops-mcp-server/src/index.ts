@@ -21,6 +21,7 @@ import { registerTaskTools } from "./tools/tasks.js";
 import { registerCampaignTools } from "./tools/campaigns.js";
 import { registerInvoiceTools } from "./tools/invoices.js";
 import { registerDashboardTools } from "./tools/dashboard.js";
+import { registerMetaTools } from "./tools/meta.js";
 
 function buildServer(): McpServer {
   const server = new McpServer({
@@ -33,6 +34,7 @@ function buildServer(): McpServer {
   registerCampaignTools(server);
   registerInvoiceTools(server);
   registerDashboardTools(server);
+  registerMetaTools(server);
   return server;
 }
 

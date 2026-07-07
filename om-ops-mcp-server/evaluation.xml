@@ -1,0 +1,49 @@
+<evaluation>
+  <!--
+    Evaluation questions for the OM Ops MCP server.
+    All answers are computed from the deterministic seed data (scripts/seed.ts).
+    Reproduce with:
+      OM_OPS_DB_PATH=./demo.db OM_OPS_SEED_RESET=1 npx tsx scripts/seed.ts
+    Questions avoid values that depend on the current date so answers stay stable.
+  -->
+  <qa_pair>
+    <question>In the OM Ops agency data, what is the total monthly recurring revenue (MRR) in CLP contributed by clients whose status is active? Answer with the integer amount of Chilean pesos.</question>
+    <answer>1850000</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>Which client has an invoice currently in 'overdue' status? Give the client's full name.</question>
+    <answer>Clínica Dental Sonríe</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>Across all recorded reporting periods, how many total leads did the campaign named "Cardio - Chequeo Preventivo" generate?</question>
+    <answer>310</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>How many clients have the status 'prospect'?</question>
+    <answer>1</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>What is the overall cost-per-lead, rounded to the nearest Chilean peso, for the "Cardio - Chequeo Preventivo" campaign considering total spend and total leads across all periods?</question>
+    <answer>5129</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>How many projects have status 'active'?</question>
+    <answer>3</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>Which team member is the assignee of the only task with 'urgent' priority?</question>
+    <answer>Francisco</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>Summing only invoices that are unpaid (status 'sent' or 'overdue') and denominated in CLP, what is the total amount in Chilean pesos?</question>
+    <answer>1850000</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>The single client with status 'churned' belongs to what industry?</question>
+    <answer>Gastronomía</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>What is the combined monthly budget, in CLP, of all campaigns whose status is 'active'?</question>
+    <answer>1150000</answer>
+  </qa_pair>
+</evaluation>
